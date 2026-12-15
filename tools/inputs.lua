@@ -46,7 +46,7 @@ local PROBE_REQUIRES = {
     {"react-native-reanimated", "react-native@react-native-reanimated"},
     {"react-native-worklets", "react-native@react-native-worklets"},
     {"folly", "react-native@folly 2024.11.18.00"},
-    {"boost", "react-native@boost 1.84.0"},
+    {"boost", "revenant@boost 1.84.0"},
     {"glog", "react-native@glog 0.3.5"},
     {"fmt", "react-native@fmt 12.1.0"},
     {"double-conversion", "react-native@double-conversion 1.1.6"},
