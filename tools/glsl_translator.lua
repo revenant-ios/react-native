@@ -56,7 +56,7 @@ end
 
 function main(spirvcross, glslang, outdir, corpus)
     if not (spirvcross and glslang and corpus) then
-        raise("usage: xmake l -P . frameworks/ReactNative/tools/glsl_translator.lua <spirv-cross> <glslang> <outdir> <corpus>")
+        raise("usage: xmake l -P . tools/glsl_translator.lua <spirv-cross> <glslang> <outdir> <corpus>")
     end
     translate(corpus, spirvcross, glslang, outdir or path.join(os.tmpdir(), "glsl-translator"))
 end

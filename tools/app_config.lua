@@ -1,4 +1,4 @@
-local USAGE = [[usage: xmake l -P . frameworks/ReactNative/tools/app_config.lua --output DIR APP_DIR
+local USAGE = [[usage: xmake l -P . tools/app_config.lua --output DIR APP_DIR
   writes DIR/EXConstants.bundle/app.config, the manifest expo-constants reads on iOS, from the application's own Expo configuration.
   APP_DIR is the folder with app.json or app.config.js. The file is what `npx expo config --type public --json` prints, which is
   what the Expo build phase of an Xcode project embeds. Put the EXConstants.bundle folder into the application bundle next to the

@@ -1,7 +1,7 @@
-local USAGE = [[usage: xmake l -P . frameworks/ReactNative/tools/export_bundle.lua [--output DIR] [--hermes] [--hermesc FILE] APP_DIR
+local USAGE = [[usage: xmake l -P . tools/export_bundle.lua [--output DIR] [--hermes] [--hermesc FILE] APP_DIR
   exports the iOS JavaScript bundle of an Expo application as DIR/bundle.js (default DIR is APP_DIR/dist-jsc).
   APP_DIR is the folder with the application's babel.config.js.
-  Without --hermes the bundle is for the JavaScriptCore host: babel profile 'default', and frameworks/ReactNative/src/jsc-prelude.js,
+  Without --hermes the bundle is for the JavaScriptCore host: babel profile 'default', and src/jsc-prelude.js,
   which defines atob and btoa that Hermes has and JavaScriptCore does not, is put in front of it.
   With --hermes the babel profile is 'hermes-stable': with the Hermes profile async functions stay native and return the engine's own
   promises, React Native keeps the engine's Promise, and no prelude is added. With --hermesc FILE the bundle is also compiled to

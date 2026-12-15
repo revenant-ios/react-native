@@ -1,4 +1,5 @@
-local USAGE = [[usage: xmake l -P . frameworks/ReactNative/tools/module_build.lua FOLDER CACHE EXTRA_MODULES
+local REACT_NATIVE = path.absolute(path.join(os.scriptdir(), ".."))
+local USAGE = [[usage: xmake l -P . tools/module_build.lua FOLDER CACHE EXTRA_MODULES
   Builds the isolated host FOLDER (made by isolate.lua copy) with the 25 base real modules plus EXTRA_MODULES (comma separated
   Expo packages whose recipes are in packages/; the add_deps of their recipes that are packages here join the list). It prints
   elapsed seconds to stderr.
@@ -24,7 +25,7 @@ end
 function closure(root, names)
     local result, seen = {}, {}
     local rows = {}
-    for _, row in ipairs(import("core.base.json").decode(io.readfile(path.join(root, "frameworks", "ReactNative", "src", "coverage.json"))).rows or {}) do
+    for _, row in ipairs(import("core.base.json").decode(io.readfile(path.join(REACT_NATIVE, "src", "coverage.json"))).rows or {}) do
         rows[row.id] = true
     end
     local function visit(name)
@@ -59,7 +60,7 @@ function run(folder, cache, extra, execute)
         RN_HERMES = "1",
     }
     say("build start")
-    local arguments = {"l", "-P", ".", "frameworks/ReactNative/tools/isolate.lua", "build", path.absolute(folder),
+    local arguments = {"l", "-P", ".", "tools/isolate.lua", "build", path.absolute(folder),
         "--cache", path.absolute(cache), "--target", "RNHost", "--real", real, "--log", path.absolute(folder) .. "-build.log"}
     if os.getenv("MODULE_BUILD_DEB") then
         table.join2(arguments, {"--deb", path.absolute(os.getenv("MODULE_BUILD_DEB"))})

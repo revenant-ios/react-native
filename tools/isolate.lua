@@ -1,6 +1,6 @@
-local USAGE = [[usage: xmake l -P . frameworks/ReactNative/tools/isolate.lua copy <project> <folder> --cache <private cache> [--bundle-id org.revenant.rnhost.<name>]
-       xmake l -P . frameworks/ReactNative/tools/isolate.lua clone <warm copy> <folder> --cache <own clone of the private cache> [--src-cache <its cache>] [--src-checkout <its checkout>] [--bundle-id org.revenant.rnhost.<name>]
-       xmake l -P . frameworks/ReactNative/tools/isolate.lua build <folder> --cache <private cache> [--target RNHost] [--real a,b] [--pods pkg:module,...] [--jobs N] [--log file] [--configure-only 1] [--deb DIR]
+local USAGE = [[usage: xmake l -P . tools/isolate.lua copy <project> <folder> --cache <private cache> [--bundle-id org.revenant.rnhost.<name>]
+       xmake l -P . tools/isolate.lua clone <warm copy> <folder> --cache <own clone of the private cache> [--src-cache <its cache>] [--src-checkout <its checkout>] [--bundle-id org.revenant.rnhost.<name>]
+       xmake l -P . tools/isolate.lua build <folder> --cache <private cache> [--target RNHost] [--real a,b] [--pods pkg:module,...] [--jobs N] [--log file] [--configure-only 1] [--deb DIR]
   copy   makes a private copy of the host project in <folder>: the hand-made inputs of its build/ with every absolute path rewritten to
          the folder, build/ref linked read only, and the react-native package with all its patches installed into the private cache
          and linked as build/rn-src. The path of <folder> must not contain "test" or "Example". The copy's app gets its own bundle id,
@@ -272,7 +272,7 @@ function reference_gap(project)
         return nil
     end
     local target = try { function () return os.iorunv("readlink", {link}):trim() end } or "nothing"
-    return string.format("%s links to %s, which is not there. The reference application lives in the cache, not in scratch: restore it with `cp -cR <application checkout> <cache>/reference/<name>`, `npm ci --ignore-scripts` in it, `xmake l -P . frameworks/ReactNative/tools/overlay.lua apply <that folder> <overlay folder> <cache>/reference/<name>-app`, and `ln -sfn <cache>/reference/<name>-app %s`", link, target, link)
+    return string.format("%s links to %s, which is not there. The reference application lives in the cache, not in scratch: restore it with `cp -cR <application checkout> <cache>/reference/<name>`, `npm ci --ignore-scripts` in it, `xmake l -P . tools/overlay.lua apply <that folder> <overlay folder> <cache>/reference/<name>-app`, and `ln -sfn <cache>/reference/<name>-app %s`", link, target, link)
 end
 
 function copy_project(project, folder, bundle_id)
@@ -481,7 +481,7 @@ end
 
 function react_native_probe_text(root)
     return table.concat(table.join({'set_project("rnsrc")'}, probe_header(root), WHOLE_PROBE, {
-        'add_requires("revenant@react-native 0.86.3", {alias = "react-native"})',
+        'add_requires("react-native@react-native 0.86.3", {alias = "react-native"})',
         'target("t")',
         '    set_kind("phony")',
         '    add_packages("react-native")',

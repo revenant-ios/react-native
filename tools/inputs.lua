@@ -1,5 +1,6 @@
-local USAGE = [[usage: xmake l -P . frameworks/ReactNative/tools/inputs.lua make <project> [--build DIR] [--app DIR] [--react-native DIR] [--only name,...] [--real package,...]
-       xmake l -P . frameworks/ReactNative/tools/inputs.lua compare <reference build> <built build> [--only name,...]
+local REACT_NATIVE = path.absolute(path.join(os.scriptdir(), ".."))
+local USAGE = [[usage: xmake l -P . tools/inputs.lua make <project> [--build DIR] [--app DIR] [--react-native DIR] [--only name,...] [--real package,...]
+       xmake l -P . tools/inputs.lua compare <reference build> <built build> [--only name,...]
   make     writes the hand-made inputs of the React Native host into <project>/build, from the packages of this checkout and
            the application's node_modules: codegen (the application's codegen), rn-codegen (its component specs), rn-src (the
            react-native package with all its patches). <project> is the folder of the host; it holds ref/app, the application,
@@ -38,18 +39,18 @@ local PACKAGE_VERSIONS = {
 local PROBE_REQUIRES = {
     {"libcxx", "revenant@libcxx"},
     {"swift-runtime", "revenant@swift-runtime"},
-    {"react-native-codegen", "revenant@react-native-codegen"},
-    {"react-native", "revenant@react-native 0.86.3"},
-    {"expo-modules-core", "revenant@expo-modules-core"},
-    {"react-native-screens", "revenant@react-native-screens"},
-    {"react-native-reanimated", "revenant@react-native-reanimated"},
-    {"react-native-worklets", "revenant@react-native-worklets"},
-    {"folly", "revenant@folly 2024.11.18.00"},
-    {"boost", "revenant@boost 1.84.0"},
-    {"glog", "revenant@glog 0.3.5"},
-    {"fmt", "revenant@fmt 12.1.0"},
-    {"double-conversion", "revenant@double-conversion 1.1.6"},
-    {"fast_float", "revenant@fast_float 8.0.0"}
+    {"react-native-codegen", "react-native@react-native-codegen"},
+    {"react-native", "react-native@react-native 0.86.3"},
+    {"expo-modules-core", "react-native@expo-modules-core"},
+    {"react-native-screens", "react-native@react-native-screens"},
+    {"react-native-reanimated", "react-native@react-native-reanimated"},
+    {"react-native-worklets", "react-native@react-native-worklets"},
+    {"folly", "react-native@folly 2024.11.18.00"},
+    {"boost", "react-native@boost 1.84.0"},
+    {"glog", "react-native@glog 0.3.5"},
+    {"fmt", "react-native@fmt 12.1.0"},
+    {"double-conversion", "react-native@double-conversion 1.1.6"},
+    {"fast_float", "react-native@fast_float 8.0.0"}
 }
 
 function checkout()
@@ -284,7 +285,7 @@ function installed_in_application(ctx, package)
 end
 
 function covered_packages(ctx)
-    local data = json.decode(io.readfile(path.join(checkout(), "frameworks", "ReactNative", "src", "coverage.json")))
+    local data = json.decode(io.readfile(path.join(REACT_NATIVE, "src", "coverage.json")))
     local packages = {"expo"}
     for _, row in ipairs(data.rows) do
         if row.group == "sdk" and row.native and (row.status == "real" or row.status == "partial") and row.id:startswith("expo-") and row.id ~= EXPO_CORE_PACKAGE and installed_in_application(ctx, row.id) then
@@ -709,7 +710,7 @@ local EXPO_REWRITE = {
 }
 
 function stub_entries()
-    return json.decode(io.readfile(path.join(checkout(), "frameworks", "ReactNative", "src", "stubs.json"))).stubs
+    return json.decode(io.readfile(path.join(REACT_NATIVE, "src", "stubs.json"))).stubs
 end
 
 function expo_skipped(file)
@@ -838,7 +839,7 @@ function make_expo_core_headers(ctx, out, ios, cpp)
     write_lines(path.join(out, "module.modulemap"), map)
     local react = {"module React {"}
     local rn_headers = path.join(ctx.build, "rn-headers", "React")
-    for _, base in ipairs(io.readfile(path.join(checkout(), "frameworks", "ReactNative", "tools", "data", "expo-core-react-headers.txt")):split("\n", {plain = true})) do
+    for _, base in ipairs(io.readfile(path.join(REACT_NATIVE, "tools", "data", "expo-core-react-headers.txt")):split("\n", {plain = true})) do
         if base ~= "" then
             table.insert(react, string.format('  header "%s"', path.join(rn_headers, base)))
         end

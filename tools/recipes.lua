@@ -2,11 +2,11 @@ import("core.package.repository")
 
 function root()
     for _, repo in ipairs(repository.repositories() or {}) do
-        if repo:name() == "revenant" then
+        if repo:name() == "react-native" then
             return path.join(repo:directory(), "packages")
         end
     end
-    raise("the revenant package repository is not registered in this project")
+    raise("the react-native package repository is not registered in this project")
 end
 
 function folder(name)

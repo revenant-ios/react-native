@@ -1,4 +1,4 @@
-local USAGE = [[usage: xmake l -P . frameworks/ReactNative/tools/loud_provider.lua --source RCTThirdPartyComponentsProvider.mm --output FILE [--optional A,B]
+local USAGE = [[usage: xmake l -P . tools/loud_provider.lua --source RCTThirdPartyComponentsProvider.mm --output FILE [--optional A,B]
   writes a copy of the RCTThirdPartyComponentsProvider.mm that React Native's codegen made, which does not stop the application at start
   and is not silent either. The generated file builds a dictionary literal and raises on a component class that is not linked (nil).
   The copy skips such a component, writes "MISSING COMPONENT <name>: the class <class> is not linked into this host" with NSLog (so it is

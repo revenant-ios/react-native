@@ -1,4 +1,5 @@
--- It builds each real React Native and Expo SDK row of frameworks/ReactNative/src/coverage.json that is not
+local REACT_NATIVE = path.absolute(path.join(os.scriptdir(), ".."))
+-- It builds each real React Native and Expo SDK row of src/coverage.json that is not
 -- core, for armv7 iOS 6, through the module's own package, and prints every row as PASS or FAIL with its
 -- reason. The counter is written to build/react-native/module-build.json; nothing here changes a status in
 -- coverage.json. The run fails when any real row fails.
@@ -11,8 +12,8 @@ import("core.base.json")
 local workspace = import("revenant.workspace", {anonymous = true})
 local preamble = import("preamble", {rootdir = os.scriptdir(), anonymous = true})
 local recipes = import("recipes", {rootdir = os.scriptdir(), anonymous = true})
-local ROOT = path.absolute(path.join(os.scriptdir(), "..", "..", ".."))
-local SRC = path.join(ROOT, "frameworks", "ReactNative", "src")
+local ROOT = path.absolute(os.getenv("REVENANT_PATH") or error("REVENANT_PATH must name the revenant checkout"))
+local SRC = path.join(REACT_NATIVE, "src")
 local RESULTS = path.join(ROOT, "build", "react-native", "module-build.json")
 -- The packages every module is built on, the way the app builds it. A base that applies a patch is core work:
 -- every row built on it fails with that patch as its reason, even when the row compiles.
@@ -45,7 +46,7 @@ set_defaultarchs("iphoneos|armv7")
 add_requires("revenant@%s", {alias = "module"})
 add_requires("revenant@swift-runtime 6.4.0", {alias = "swift-runtime"})
 add_requires("revenant@libcxx 21.1.6", {alias = "libcxx"})
-add_requires("revenant@react-native 0.86.3", {alias = "react-native"})
+add_requires("react-native@react-native 0.86.3", {alias = "react-native"})
 target("module")
     add_rules("revenant::swift")
     set_kind("static")
