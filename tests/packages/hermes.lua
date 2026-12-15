@@ -1,5 +1,5 @@
-add_requires("revenant@hermes 250829098.0.17", {alias = "hermes"})
-add_requires("revenant@react-native 0.86.3", {alias = "react-native"})
+add_requires("react-native@hermes 250829098.0.17", {alias = "hermes"})
+add_requires("react-native@react-native 0.86.3", {alias = "react-native"})
 
 target("hermes_probe")
     add_rules("revenant::apple-ios")

@@ -9,7 +9,7 @@ option_end()
 local RN_JSC_FRAMEWORK = (not os.getenv("RN_LINK_ALL")) and (not os.getenv("RN_HERMES")) and (not os.getenv("RN_JSC_BUNDLE")) and (not os.getenv("RN_WEBKIT")) and "JavaScriptCore" or nil
 local RN_SOURCE = os.getenv("RN_SRC") or path.join(os.projectdir(), "build", "ref", "app", "node_modules", "react-native")
 if os.getenv("RN_HERMES") then
-    add_requires("revenant@hermes", {alias = "hermes"})
+    add_requires("react-native@hermes", {alias = "hermes"})
 end
 if os.getenv("RN_EXPO") then
     add_requires("revenant@swift-crypto", {alias = "swift-crypto"})

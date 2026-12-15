@@ -10,7 +10,7 @@ package("sdwebimage-webp")
     add_configs("revision", {description = "Raised when the install script changes, since the script is not part of the install path.", default = "1", readonly = true})
 
     on_load("iphoneos", function (package)
-        package:add("deps", "revenant@sdwebimage 5.21.7", {alias = "sdwebimage"})
+        package:add("deps", "react-native@sdwebimage 5.21.7", {alias = "sdwebimage"})
         package:add("deps", "revenant@libwebp 1.6.0", {alias = "libwebp"})
         package:add("frameworks", "CoreGraphics", "Accelerate")
     end)

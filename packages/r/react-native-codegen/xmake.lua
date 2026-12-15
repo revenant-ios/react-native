@@ -7,7 +7,7 @@ package("react-native-codegen")
 
     add_urls("https://registry.npmjs.org/react-native/-/react-native-$(version).tgz")
     add_versions("0.86.3", "04e0ef4284ef9e2fb94075b0f98c6371d12ea1b31c2e42540a900a1e86ea46f5")
-    add_deps("revenant@node 26.13.0", {alias = "node", kind = "binary", system = false})
+    add_deps("react-native@node 26.13.0", {alias = "node", kind = "binary", system = false})
     add_configs("revision", {description = "Raised when the install script changes, since the script is not part of the install path.", default = "4", readonly = true})
 
     local DEPENDENCIES = {

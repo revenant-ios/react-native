@@ -13,7 +13,7 @@ package("hermes")
 
     on_load("iphoneos", function (package)
         package:add("deps", "revenant@libcxx", {alias = "libcxx"})
-        package:add("deps", "revenant@react-native", {alias = "react-native"})
+        package:add("deps", "react-native@react-native", {alias = "react-native"})
         package:add("frameworks", "Foundation")
     end)
 

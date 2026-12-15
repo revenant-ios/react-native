@@ -1,3 +1,12 @@
+if os.projectdir() == os.scriptdir() then
+    local revenant = os.getenv("REVENANT_PATH")
+    if not revenant or revenant == "" then
+        raise("REVENANT_PATH must name the revenant checkout this project builds with")
+    end
+    includes(path.join(revenant, "pin.lua"))
+    add_repositories("react-native " .. os.scriptdir())
+end
+
 local component = get_config("component") or ""
 if component ~= "" and component ~= "ReactNative" then
     return
@@ -20,8 +29,8 @@ includes("tests/packages")
 local inputs = os.getenv("RN_INPUTS") or path.join(os.projectdir(), "build")
 if component == "ReactNative" or os.isdir(os.getenv("RN_SRC") or path.join(inputs, "rn-src")) then
     if os.getenv("RN_DEPS_REPO") then
-        add_requires("revenant@folly 2024.11.18.00", {alias = "folly"})
-        add_requires("revenant@socketrocket 0.7.1", {alias = "socketrocket"})
+        add_requires("react-native@folly 2024.11.18.00", {alias = "folly"})
+        add_requires("react-native@socketrocket 0.7.1", {alias = "socketrocket"})
     end
     if not (os.getenv("RN_DEPS_REPO") and os.getenv("RN_BACKPORTS")) then
         add_requires("revenant@backports", {alias = "backports"})

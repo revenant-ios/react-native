@@ -1,6 +1,6 @@
-add_requires("revenant@node 26.13.0", {alias = "node"})
-add_requires("revenant@react-native-codegen 0.86.3", {alias = "react-native-codegen"})
-add_requires("revenant@react-native-screens 4.26.2", {alias = "react-native-screens"})
+add_requires("react-native@node 26.13.0", {alias = "node"})
+add_requires("react-native@react-native-codegen 0.86.3", {alias = "react-native-codegen"})
+add_requires("react-native@react-native-screens 4.26.2", {alias = "react-native-screens"})
 
 target("rnscreens-codegen")
     set_kind("phony")

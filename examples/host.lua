@@ -5,6 +5,7 @@ if not revenant or revenant == "" then
     raise("REVENANT_PATH must name the revenant checkout this project builds with")
 end
 add_repositories("revenant " .. revenant)
+add_repositories("react-native " .. path.absolute(path.join(os.scriptdir(), "..")))
 if os.getenv("RN_WEBKIT") then
     add_requires("webkit-engine", {alias = "webkit-engine-prefixed", configs = {variant = "prefixed", carried = "jsc"}})
 end
@@ -21,8 +22,8 @@ if os.getenv("RN_DEPS_REPO") then
     if os.getenv("RN_BACKPORTS") then
         add_requires("revenant@backports", {alias = "backports", configs = {libraries = HOST_BACKPORTS}})
     end
-    add_requires("revenant@folly 2024.11.18.00", {alias = "folly"})
-    add_requires("revenant@socketrocket 0.7.1", {alias = "socketrocket"})
+    add_requires("react-native@folly 2024.11.18.00", {alias = "folly"})
+    add_requires("react-native@socketrocket 0.7.1", {alias = "socketrocket"})
 end
 set_config("apple_sdk", "26.2")
 set_config("apple_minimum", "6.0")
