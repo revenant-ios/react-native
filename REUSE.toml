@@ -1,0 +1,22 @@
+version = 1
+SPDX-PackageName = "react-native"
+SPDX-PackageSupplier = "kern0x1b"
+SPDX-PackageDownloadLocation = "https://github.com/revenant-ios/react-native"
+
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 kern0x1b"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "src/expo/GlassView.swift"
+precedence = "closest"
+SPDX-FileCopyrightText = ["2022-present 650 Industries", "2026 kern0x1b"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "src/expo/LocalizationModule.swift"
+precedence = "closest"
+SPDX-FileCopyrightText = ["2021-present 650 Industries", "2026 kern0x1b"]
+SPDX-License-Identifier = "MIT"
