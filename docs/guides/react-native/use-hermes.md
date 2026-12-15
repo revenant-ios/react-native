@@ -35,13 +35,13 @@ reference, and its linkmap has no `rn-jsc` input and no JavaScriptCore framework
 
 ```sh
 REVENANT_CACHE=$PWD/.cache-private xmake f -P . -p iphoneos -a armv7 --component=packages -y
-REVENANT_CACHE=$PWD/.cache-private xmake require -P . -y revenant@hermes
-RN_HERMES=1 REVENANT_CACHE=$PWD/.cache-private xmake l -P . frameworks/ReactNative/tools/isolate.lua build <folder> --cache $PWD/.cache-private --target RNHost --log <file>
+REVENANT_CACHE=$PWD/.cache-private xmake require -P . -y react-native@hermes
+RN_HERMES=1 REVENANT_CACHE=$PWD/.cache-private xmake l -P . tools/isolate.lua build <folder> --cache $PWD/.cache-private --target RNHost --log <file>
 ```
 
 `isolate.lua build` links the copy's `build/rn-src` to the react-native install of the cache on every run. A link left to an install that xmake replaced dangles, and the build then fails on the React Native headers (the archive step reports `ar: no archive members specified`).
 
-The host sources that select the engine are in `frameworks/ReactNative/src/host`: `RNHostRuntime` checks `engine=` (`engineRefusal`) and loads the bytecode, `RNHostAppDelegate` returns the Hermes runtime factory (`RNHostHermesFactory`, a subclass of `RCTHermesInstance`) under `RN_HERMES` and `RCTJscInstance` otherwise, and `RNHostTouch` logs the time each injected touch begins. The package is declared at file scope (`add_requires("revenant@hermes", {alias = "hermes"})`) and used by the targets that need it (`add_packages("hermes")` in the host, in `expo-jsi-probe` and in the core Pods target); xmake drops a package name that is only used by the target without that declaration.
+The host sources that select the engine are in `src/host`: `RNHostRuntime` checks `engine=` (`engineRefusal`) and loads the bytecode, `RNHostAppDelegate` returns the Hermes runtime factory (`RNHostHermesFactory`, a subclass of `RCTHermesInstance`) under `RN_HERMES` and `RCTJscInstance` otherwise, and `RNHostTouch` logs the time each injected touch begins. The package is declared at file scope (`add_requires("react-native@hermes", {alias = "hermes"})`) and used by the targets that need it (`add_packages("hermes")` in the host, in `expo-jsi-probe` and in the core Pods target); xmake drops a package name that is only used by the target without that declaration.
 
 ## Bytecode
 
@@ -52,7 +52,7 @@ hermesc -O -emit-binary -out bundle.hbc bundle.js
 The magic of a Hermes bytecode file is `c6 1f bc 03 c1 03 19 1f`. The host reads the file into memory with `RNHostReadAppFile`
 (4 KiB reads appended to one buffer) before the engine runs it.
 
-An Expo application is exported as Hermes bytecode with `frameworks/ReactNative/tools/export_bundle.lua --hermes --hermesc <hermesc> APP_DIR`: the babel profile is `hermes-stable`, no JavaScriptCore prelude is added, and `bundle.js` and `bundle.hbc` are both written to the output folder.
+An Expo application is exported as Hermes bytecode with `tools/export_bundle.lua --hermes --hermesc <hermesc> APP_DIR`: the babel profile is `hermes-stable`, no JavaScriptCore prelude is added, and `bundle.js` and `bundle.hbc` are both written to the output folder.
 
 ## Promise and HermesInternal
 

@@ -3,7 +3,7 @@
 The translator turns the GLSL ES 3.00 shaders that expo-gl uses into GLSL ES 1.00, because the iPhone 4S driver accepts
 GLSL ES 1.00 only. The chain is glslang (front end, GLSL ES 3.00 to SPIR-V), then SPIRV-Cross (back end, SPIR-V to
 GLSL ES 1.00). The translator runs in process inside the `OpenGLESBackports` library, and the same steps are available
-as a command line. The ES 3.00 context is described in [OpenGL ES 3 on iOS 6](../backports/opengles-es3.md).
+as a command line. The ES 3.00 context is described in [OpenGL ES 3 on iOS 6](https://github.com/revenant-ios/revenant/blob/main/docs/reference/backports/opengles-es3.md).
 
 ## Versions
 
@@ -31,7 +31,7 @@ depends on the parameters the scene sets. The scene has three programs:
 
 ## Pipeline
 
-`xmake l -P . frameworks/ReactNative/tools/glsl_translator.lua <spirv-cross> <glslang> <outdir> <corpus>` runs each stage of the
+`xmake l -P . tools/glsl_translator.lua <spirv-cross> <glslang> <outdir> <corpus>` runs each stage of the
 corpus folder through:
 
 1. a rename of the user function `average(` to `revenant_average(`, because glslang rejects the name as a redeclaration;
@@ -90,7 +90,7 @@ The fork's commits on the upstream base, in order:
 `RevenantShaderSource.c` exports five GL entry points with default visibility (`REVENANT_GL_EXPORT`):
 `glShaderSource`, `glCompileShader`, `glGetShaderiv`, `glGetShaderInfoLog` and `glDeleteShader`. The system functions
 are found with `dlopen` and `dlsym` on the OpenGLES image, never `RTLD_DEFAULT`, following
-[backports loading](../../explanation/backports-loading.md).
+[backports loading](https://github.com/revenant-ios/revenant/blob/main/docs/explanation/backports-loading.md).
 
 - `glShaderSource` joins the pieces (honouring `length`, with `-1` meaning NUL-terminated). Only a source whose first
   line is `#version 300 es` (followed by end of text, a newline, a carriage return, a space or a tab) is translated. The
@@ -120,5 +120,5 @@ probe calls the driver directly, so the intercept's translation of the corpus is
 - The rendered result is not checked: the stub renders nothing.
 - The thread-free configuration has not run on the device, and the 74 C library imports of the archives are not yet checked
   against the iOS 6.1.3 dyld shared cache.
-- Skia is not in the corpus; its run-time MSL gap is in [Metal on iOS 6](../../explanation/backports/metal-on-ios6.md).
+- Skia is not in the corpus; its run-time MSL gap is in [Metal on iOS 6](https://github.com/revenant-ios/revenant/blob/main/docs/explanation/backports/metal-on-ios6.md).
 - The packages build from a cache outside the checkout.

@@ -1,6 +1,6 @@
 # Driving a React Native host by touch
 
-`frameworks/ReactNative/src/host/RNHostTouch.m` is the touch injector of the host, and `frameworks/ReactNative/tools/touch.lua`
+`src/host/RNHostTouch.m` is the touch injector of the host, and `tools/touch.lua`
 is the command line for it.
 
 ## How it works
@@ -36,7 +36,7 @@ Inside your device window, with the host with bundle id ID installed by
 `host_install.lua deploy`:
 
 ```
-xmake l -P . frameworks/ReactNative/tools/touch.lua --bundle-id ID --before before.png --after after.png taptext "Direct connection"
+xmake l -P . tools/touch.lua --bundle-id ID --before before.png --after after.png taptext "Direct connection"
 ```
 
 `--bundle-id` is required: it names the host whose folder receives the command. `--before` and `--after` take a screenshot

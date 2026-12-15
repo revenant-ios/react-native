@@ -1,13 +1,13 @@
 # Building the React Native host in your own folder
 
-The host is built by `frameworks/ReactNative/tools/isolate.lua` from an application project (any folder whose root `xmake.lua`
+The host is built by `tools/isolate.lua` from an application project (any folder whose root `xmake.lua`
 includes the host and which holds the application's manifest). `isolate.lua` makes a build that shares no path with anyone else's, so several builds can run at once:
 `copy` makes the copy and `build` builds from it.
 
 ## 1. Make the copy
 
 ```sh
-xmake l -P . frameworks/ReactNative/tools/isolate.lua copy <project> <folder> --cache <your private cache> [--bundle-id <id>]
+xmake l -P . tools/isolate.lua copy <project> <folder> --cache <your private cache> [--bundle-id <id>]
 ```
 
 `<project>` is the application project, whose `build/` holds the inputs that [`inputs.lua make`](build-inputs.md) made.
@@ -34,12 +34,12 @@ applies when that is set, and the whole one applies when neither is set. A Herme
 JavaScriptCore, so it does not require the engine package, and a build does not compile WebKit.
 
 The private cache is a folder of your own, empty at the start: `xmake` links its `xmake` and `xmake-global` to the shared
-store ([the machine guide](../machine.md#the-shared-store)).
+store ([the machine guide](https://github.com/revenant-ios/revenant/blob/main/docs/guides/machine.md#the-shared-store)).
 
 ## 2. Build
 
 ```sh
-xmake l -P . frameworks/ReactNative/tools/isolate.lua build <folder> --cache <your private cache> [--target RNHost] [--real a,b] [--pods pkg:module,...] [--jobs N] [--log file]
+xmake l -P . tools/isolate.lua build <folder> --cache <your private cache> [--target RNHost] [--real a,b] [--pods pkg:module,...] [--jobs N] [--log file]
 ```
 
 The build is made against the stubs of the Expo modules. A module you are porting is built as real by naming it:
@@ -72,7 +72,7 @@ id the build puts into `CFBundleIdentifier`.
   remove an app whose id is not yours.
 * Name your id in every window request, so others see whose app is on the device.
 * The host reads its configuration and bundle from its own `.app`, never from `/var/tmp`: `/var/tmp` takes files from any
-  process, and a configuration there names the code that runs. `xmake l -P . frameworks/ReactNative/tools/host_install.lua deploy
+  process, and a configuration there names the code that runs. `xmake l -P . tools/host_install.lua deploy
   --bundle FILE --conf KEY=VALUE,...` puts `bundle.js` and `rnhost.conf` inside `<app folder>/`, root-owned and not writable by
   others. The host refuses a file that is a symlink, is not owned by root, can be written by others, or resolves outside the
   `.app`, and logs the refusal. It reads only the keys `module`, `bundle`, `engine` and `JSC_*`.

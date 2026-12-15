@@ -43,7 +43,7 @@ answers as the platform would without the service (an unavailable result, not a 
 ## 4. Check it on the phone
 
 The check is a probe: a small Expo application that calls the module and prints what it got. Export it with
-`frameworks/ReactNative/tools/export_bundle.lua`, and deploy it to the phone with `host_install.lua deploy --bundle FILE` on the host built with the
+`tools/export_bundle.lua`, and deploy it to the phone with `host_install.lua deploy --bundle FILE` on the host built with the
 module. The probe prints one line per call with the prefix `CHECK`, which shows in `/var/tmp/<last part of the id>/rnhost.log` (enabled by
 an empty `rnhost.log.on` in the app folder):
 
@@ -57,15 +57,15 @@ module.setStringAsync("probe").then(() => module.getStringAsync()).then((value) 
 
 A check passes when each call returns the value the module's documentation promises, or the error it documents for a missing
 service, and the host is still running afterwards. Add a screenshot of anything the module draws or shows
-(`frameworks/ReactNative/tools/touch.lua --bundle-id ID --before ... --after ...` drives the screen). A module that only compiles is
+(`tools/touch.lua --bundle-id ID --before ... --after ...` drives the screen). A module that only compiles is
 `verified: build`, not `phone`.
 
 ## 5. Record it
 
-Change the module's row in `frameworks/ReactNative/src/coverage.json` (status, checked, and a note that says what was done or what is
-left), then run `xmake l -P . frameworks/ReactNative/tools/coverage.lua` and commit both files. The tool checks the data against
-`frameworks/ReactNative/src/stubs.json`: a stub the build stands in with is listed there with its owner row and its reason, a row
-that a stub stands in for cannot say `verified`, and a row whose file a local copy replaces cannot say `real`. Each run checks the data; `xmake l -P . frameworks/ReactNative/tools/coverage.lua --check`
+Change the module's row in `src/coverage.json` (status, checked, and a note that says what was done or what is
+left), then run `xmake l -P . tools/coverage.lua` and commit both files. The tool checks the data against
+`src/stubs.json`: a stub the build stands in with is listed there with its owner row and its reason, a row
+that a stub stands in for cannot say `verified`, and a row whose file a local copy replaces cannot say `real`. Each run checks the data; `xmake l -P . tools/coverage.lua --check`
 fails when the document is not what the data makes.
 
 ## 6. Check the tree

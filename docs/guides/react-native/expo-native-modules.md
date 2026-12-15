@@ -61,7 +61,7 @@ compiles the modules into the one Swift module `ExpoAppModules`. The status of e
 The rows above list what each module needs from iOS 7 and later. The limits that remain on iOS 6:
 
 - expo-secure-store: the keychain answers `errSecInteractionNotAllowed` for every write on the devices checked;
-  see [Security on iOS 6](../../reference/backports/Security/README.md).
+  see [Security on iOS 6](https://github.com/revenant-ios/revenant/blob/main/docs/reference/backports/Security/README.md).
 - expo-contacts: the ContactsUI functions are absent until their backport exists.
 - expo-media-library: audio assets and the phone behaviour are not verified.
 
@@ -91,12 +91,12 @@ What the module needs from iOS 7 and later comes from the Backports, not from a 
 Backports library list holds `AVFoundationBackports`, `CoreMediaBackports` and `AccelerateBackports`. Without
 `AVFoundationBackports` in the list the module's `AVAudioFormat` is nil on iOS 6 and `initialize` answers `false`.
 Only a name that collides inside the shared Swift module is renamed (`MicrophonePermissionRequester.swift`, in
-`frameworks/ReactNative/src/expo/xmake.lua`).
+`src/expo/xmake.lua`).
 
 The microphone path is verified only with the microphone permission granted: a denied permission gives chunks of
 zeros with zero level events. Whether the speaker plays the tone is not checked.
 
 ## How to check
 
-`xmake l -P . frameworks/ReactNative/tools/coverage.lua` regenerates `docs/reference/react-native/coverage.md`.
+`xmake l -P . tools/coverage.lua` regenerates `docs/reference/react-native/coverage.md`.
 On the phone, the probe of `host_install.lua window` reports each module's registration and exports.

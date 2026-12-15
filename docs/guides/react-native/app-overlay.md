@@ -16,8 +16,8 @@ command: the overlay is for another version.
 
 After the overlay, `apply` runs the application's own `scripts/postinstall-patches.mjs` in the clone, with the clone's `node_modules/.bin` first on PATH, as npm does after an install. The application is installed with `npm ci --ignore-scripts`, which skips it, so the script is needed: without its patches the bundle is not the application. The script leaves a patch that is already applied alone, and a patch that does not apply stops `apply`.
 ```sh
-xmake l -P . frameworks/ReactNative/tools/overlay.lua apply <checkout> <overlay folder> <project>/build/ref/app
-xmake l -P . frameworks/ReactNative/tools/inputs.lua make <project> --manifest <overlay folder>/host.json
+xmake l -P . tools/overlay.lua apply <checkout> <overlay folder> <project>/build/ref/app
+xmake l -P . tools/inputs.lua make <project> --manifest <overlay folder>/host.json
 ```
 
 `<project>` is a folder with `xmake.lua` and `packaging/` copied from the overlay folder and the `build/ref/app` link above.
@@ -28,7 +28,7 @@ xmake l -P . frameworks/ReactNative/tools/inputs.lua make <project> --manifest <
   nothing is committed or pushed there and its push url is unset. Before each build run
 
   ```sh
-  xmake l -P . frameworks/ReactNative/tools/overlay.lua update <checkout> <repository url> [--main]
+  xmake l -P . tools/overlay.lua update <checkout> <repository url> [--main]
   ```
 
   which fetches, checks out the newest release tag detached (`--main`: the head of the default branch) and prints the tag and
@@ -45,6 +45,6 @@ xmake l -P . frameworks/ReactNative/tools/inputs.lua make <project> --manifest <
 
 ## The application names its Backports libraries
 
-The libraries of the `revenant@backports` requirement are the application's: the `backports` array of its `host.json` lists them, and the host takes that list as it stands, with none of its own and no override. An application's `xmake.lua` holds two literals, `HOST_PROJECT` and `HOST_BACKPORTS`, and includes `frameworks/ReactNative/examples/host.lua`, the project file they share (xmake reads a project file without `import()` or `io`, so it cannot read `host.json`); The two literals must match `project` and `backports` of `host.json`, so a library is added to both. An application whose own `xmake.lua` has a literal list (`configs = {libraries = "..."}`) is read from there first. A module that needs another framework on the phone (for example the audio engine of `@getpaseo/expo-two-way-audio`) adds that library to the application's list only. The host's `on_load` checks the list against the libraries the host itself links (`frameworks/ReactNative/tools/backports_libraries.lua`, `HOST_REQUIRED`) and refuses a build whose list lacks one, naming it; a project that gives no list, in `xmake.lua` or in `host.json`, is refused too.
+The libraries of the `revenant@backports` requirement are the application's: the `backports` array of its `host.json` lists them, and the host takes that list as it stands, with none of its own and no override. An application's `xmake.lua` holds two literals, `HOST_PROJECT` and `HOST_BACKPORTS`, and includes `examples/host.lua`, the project file they share (xmake reads a project file without `import()` or `io`, so it cannot read `host.json`); The two literals must match `project` and `backports` of `host.json`, so a library is added to both. An application whose own `xmake.lua` has a literal list (`configs = {libraries = "..."}`) is read from there first. A module that needs another framework on the phone (for example the audio engine of `@getpaseo/expo-two-way-audio`) adds that library to the application's list only. The host's `on_load` checks the list against the libraries the host itself links (`tools/backports_libraries.lua`, `HOST_REQUIRED`) and refuses a build whose list lacks one, naming it; a project that gives no list, in `xmake.lua` or in `host.json`, is refused too.
 
 The Expo provider reads the `apple` block of a package's `expo-module.config.json` and, when there is none, the `ios` block, as Expo's own `getAppleConfig` does (`apple` wins when both are present). It does not read the `platforms` array: a package the application lists is one the application means to build for iOS, and a module whose `platforms` omit iOS has no Apple block to read.

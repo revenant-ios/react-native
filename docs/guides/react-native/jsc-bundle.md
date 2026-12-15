@@ -1,10 +1,10 @@
 # Exporting the JavaScript bundle for the JavaScriptCore host
 
 The React Native host of revenant runs the application's JavaScript on JavaScriptCore, not Hermes. An Expo export made for Hermes
-does not run correctly there, and `frameworks/ReactNative/tools/export_bundle.lua` makes the one that does.
+does not run correctly there, and `tools/export_bundle.lua` makes the one that does.
 
 ```
-xmake l -P . frameworks/ReactNative/tools/export_bundle.lua [--output DIR] APP_DIR
+xmake l -P . tools/export_bundle.lua [--output DIR] APP_DIR
 ```
 
 APP_DIR is the application's folder with its `babel.config.js`. The result is `DIR/bundle.js`, by default
@@ -16,7 +16,7 @@ APP_DIR is the application's folder with its `babel.config.js`. The result is `D
 | --- | --- | --- |
 | babel profile `hermes-stable` | profile `default` | With the Hermes profile async functions stay native and return the engine's own promises. React Native replaces `global.Promise` with its polyfill unless `HermesInternal` says the engine owns it, so `result instanceof Promise` is false for every async result. The `default` profile compiles async functions to generators over `global.Promise`, as for any JavaScriptCore target. |
 | bytecode | none | JavaScriptCore reads source. |
-| nothing in front | `frameworks/ReactNative/src/jsc-prelude.js` | Hermes has `atob` and `btoa`; JavaScriptCore does not, and the application's relay handshake calls them. |
+| nothing in front | `src/jsc-prelude.js` | Hermes has `atob` and `btoa`; JavaScriptCore does not, and the application's relay handshake calls them. |
 
 No `HermesInternal` object is faked: the engine is what it is, and the bundle is made for it.
 

@@ -1,13 +1,13 @@
 # Making the build inputs of the React Native host
 
-The host build reads a folder of inputs, `build/`. `frameworks/ReactNative/tools/inputs.lua` makes them from the revenant packages
+The host build reads a folder of inputs, `build/`. `tools/inputs.lua` makes them from the revenant packages
 `react-native`, `react-native-codegen`, `react-native-nitro-modules`, `expo-*` and the application's `node_modules`. One command makes all of
 them.
 
 ## Make inputs
 
 ```sh
-xmake l -P . frameworks/ReactNative/tools/inputs.lua make <project> --only codegen,rn-codegen
+xmake l -P . tools/inputs.lua make <project> --only codegen,rn-codegen
 ```
 
 `<project>` is the folder whose `build/` receives the inputs. The application is read from `build/ref/app`, a link to the
@@ -19,11 +19,11 @@ application's checkout (a workspace root with the application in its app package
   `react-native` source tree in place of the revenant package.
 - `--real p,q` replaces the default Expo packages with the named ones, on top of the base that is always built (the
   parity list, `RN_EXPO_REAL`, described below).
-- The `expo-core` input takes the curated `react.modulemap` list of the React headers from `frameworks/ReactNative/tools/data/expo-core-react-headers.txt`.
+- The `expo-core` input takes the curated `react.modulemap` list of the React headers from `tools/data/expo-core-react-headers.txt`.
 
 The Expo inputs (`expo-pods`, `expo-src`, `expo-core`) take one list of packages, in two modes:
 
-- Without `--real`, the packages are `expo` and the Expo SDK packages that `frameworks/ReactNative/src/coverage.json` marks
+- Without `--real`, the packages are `expo` and the Expo SDK packages that `src/coverage.json` marks
   `real` or `partial` and that have native code. `expo-modules-core` is left out, because `expo-core` builds it. Stubs, missing
   packages and js-only packages are not in the list. This is the default.
   The default path builds `expo-clipboard` from its patched recipe (`packages/e/expo-clipboard`, through `RN_PKG_DIRS`) whenever the
@@ -32,7 +32,7 @@ The Expo inputs (`expo-pods`, `expo-src`, `expo-core`) take one list of packages
 - With `--real`, the list is `RN_EXPO_REAL` on top of its base:
 
 ```sh
-xmake l -P . frameworks/ReactNative/tools/inputs.lua make <project> --real expo-audio,expo-camera,expo-clipboard,expo-document-picker,expo-file-system,expo-font,expo-haptics,expo-image,expo-image-manipulator,expo-image-picker,expo-router,expo-sharing,expo-splash-screen,expo-sqlite,expo-symbols
+xmake l -P . tools/inputs.lua make <project> --real expo-audio,expo-camera,expo-clipboard,expo-document-picker,expo-file-system,expo-font,expo-haptics,expo-image,expo-image-manipulator,expo-image-picker,expo-router,expo-sharing,expo-splash-screen,expo-sqlite,expo-symbols
 ```
 
 The first run installs the packages into the cache: `REVENANT_CACHE` when it is set, otherwise `.cache` of the checkout the tool
@@ -40,7 +40,7 @@ runs in. In a linked worktree `REVENANT_CACHE` must be set; the tool does not fa
 before it is written, so a run replaces the previous output of that input only.
 
 The Swift headers are made by the tool through `swift_header`, which compiles the Swift targets with the host's flags in a probe
-project under the private cache. The probe includes the checkout's root `pin.lua` (`frameworks/ReactNative/tools/preamble.lua`), which gives it the
+project under the private cache. The probe includes the checkout's root `pin.lua` (`tools/preamble.lua`), which gives it the
 revenant repository and the apple-ios toolchain.
 
 The `app-assets` input is made from the application's Expo configuration (`npx expo config --type public --json`) and the images
@@ -53,7 +53,7 @@ Every sort in the tool is byte order (`byte_less`), not the locale's.
 ## Compare two builds
 
 ```sh
-xmake l -P . frameworks/ReactNative/tools/inputs.lua compare <reference build> <built build> --only codegen
+xmake l -P . tools/inputs.lua compare <reference build> <built build> --only codegen
 ```
 
 `compare` lists the entries of each input in both folders and reports the entries present on one side only, the entries of
@@ -65,7 +65,7 @@ A worktree's build reads its packages from its private cache, while the referenc
 The store paths in `expo-jsi` (`jsi.rsp`) then name different folders, so they are rewritten before the comparison:
 
 ```sh
-xmake l -P . frameworks/ReactNative/tools/inputs.lua compare <reference build> <project>/build --only expo-jsi \
+xmake l -P . tools/inputs.lua compare <reference build> <project>/build --only expo-jsi \
     --rewrite "<worktree>/.cache-private=<checkout>/.cache"
 ```
 

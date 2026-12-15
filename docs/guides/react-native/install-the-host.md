@@ -1,13 +1,13 @@
 # Installing the React Native host on the phone
 
-`frameworks/ReactNative/tools/host_install.lua` makes an installable archive of a built host and puts it on the phone.
+`tools/host_install.lua` makes an installable archive of a built host and puts it on the phone.
 
 ```
-xmake l -P . frameworks/ReactNative/tools/app_config.lua --output DIR APP_DIR
-xmake l -P . frameworks/ReactNative/tools/host_install.lua stage --app BUILT.app --backports DIR --manifest DIR --output OUT [--bundle-id ID]
-xmake l -P . frameworks/ReactNative/tools/host_install.lua deploy --archive OUT/host.tgz --bundle-id ID [--bundle FILE] [--conf engine=hermes,...]
-xmake l -P . frameworks/ReactNative/tools/host_install.lua launch --bundle-id ID
-xmake l -P . frameworks/ReactNative/tools/host_install.lua stop --bundle-id ID
+xmake l -P . tools/app_config.lua --output DIR APP_DIR
+xmake l -P . tools/host_install.lua stage --app BUILT.app --backports DIR --manifest DIR --output OUT [--bundle-id ID]
+xmake l -P . tools/host_install.lua deploy --archive OUT/host.tgz --bundle-id ID [--bundle FILE] [--conf engine=hermes,...]
+xmake l -P . tools/host_install.lua launch --bundle-id ID
+xmake l -P . tools/host_install.lua stop --bundle-id ID
 ```
 
 ## stage
@@ -27,8 +27,8 @@ A host built against the shared packages (`swift-runtime`, `libcxx`, `backports`
 `--backports` and name the build's package descriptions:
 
 ```
-xmake l -P . frameworks/ReactNative/tools/host_install.lua stage --app BUILT.app --packages DIR[,DIR...] --manifest DIR --output OUT --bundle-id ID
-xmake l -P . frameworks/ReactNative/tools/host_install.lua deploy --archive OUT/host.tgz --packages OUT/host-packages.json --bundle-id ID ...
+xmake l -P . tools/host_install.lua stage --app BUILT.app --packages DIR[,DIR...] --manifest DIR --output OUT --bundle-id ID
+xmake l -P . tools/host_install.lua deploy --archive OUT/host.tgz --packages OUT/host-packages.json --bundle-id ID ...
 ```
 
 `--packages` takes the `share/shared-packages` folders of the packages the host was linked against. Stage refuses a library that is both in `Frameworks` and loaded from a package (two copies of a library in one process crash it at
@@ -78,7 +78,7 @@ the `launchctl` entry `UIKitApplication:<id>[...]` and kills that one process. I
 `host_install.lua window` is the whole phone window in one command, about 20 minutes:
 
 ```
-xmake l -P . frameworks/ReactNative/tools/host_install.lua window --archive host.tgz --bundle-id <bundleId> \
+xmake l -P . tools/host_install.lua window --archive host.tgz --bundle-id <bundleId> \
   --packages host-packages.json --debs DEBS/org.revenant.swift-runtime-KEY_..._iphoneos-arm.deb,... \
   --probe probe.hbc --expect FileSystem,ExpoCamera,ExpoImage,ExpoSecureStore --restore-bundle bundle.hbc --output build/window
 ```
@@ -86,7 +86,7 @@ xmake l -P . frameworks/ReactNative/tools/host_install.lua window --archive host
 It installs only the packages of `--debs` whose version the phone lacks, one at a time with a 3 s pause (the phone can drop off USB after
 heavy writes), copies the host archive only when its sha256 differs from the one recorded beside the app (`<stash>/<name>.archive.sha256`),
 puts the probe bundle in the app, creates the empty `rnhost.log.on` that makes the host write `rnhost.log` (and removes it at the end), launches it, waits 25 s and reads `rnhost.log` for the lines `rn-probe <module> <json>`. The probe is
-`frameworks/ReactNative/src/probe/modules.js`: for each Expo module it reports whether the module is registered and its exports, and calls the
+`src/probe/modules.js`: for each Expo module it reports whether the module is registered and its exports, and calls the
 ones whose behaviour is known (a keychain round trip, the network state, the device model, the brightness, the store-review flag). It is compiled
 with the package's `hermesc` together with the application's own bundle, not alone: `cat modules.js bundle.js > probe-app.js; hermesc -O -emit-binary -out probe.hbc probe-app.js`. A probe bundle without the application never registers it, and the host stops with `RCTFatal` at start. `OUT/window.json` holds the answers, the modules of `--expect` that
 never answered and the steps; `OUT/diagnostics/` holds the crash reports, the log and a screenshot. With `--restore-bundle` the application's own
